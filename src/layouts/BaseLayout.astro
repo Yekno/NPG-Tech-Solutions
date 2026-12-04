@@ -12,9 +12,11 @@ interface Props {
   cta?: FooterCta;
   /** Set to false to hide the closing call to action. */
   showCta?: boolean;
+  /** Keep the page out of search results (e.g. the 404 page). Also drops the canonical link. */
+  noindex?: boolean;
 }
 
-const { title, description = site.description, cta, showCta = true } = Astro.props;
+const { title, description = site.description, cta, showCta = true, noindex = false } = Astro.props;
 const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -26,7 +28,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta name="theme-color" content="#021854" />
 
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
