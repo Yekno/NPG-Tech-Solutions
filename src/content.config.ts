@@ -22,7 +22,8 @@ const developers = defineCollection({
       department: z.string().optional(),
       skills: z.array(z.string()).default([]),
       specialties: z.array(z.string()).default([]),
-      bio: z.string(),
+      // Optional: the Our Team page leaves the line out when there's no bio.
+      bio: z.string().optional(),
       links: z
         .object({
           github: z.url().optional(),
