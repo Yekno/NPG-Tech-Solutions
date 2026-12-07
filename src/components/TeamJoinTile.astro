@@ -1,0 +1,122 @@
+---
+// "Join us" tile: the last card in the last visible group on /team. Same frame and shape as a
+// TeamCard, so it sits in the grid as one more card.
+interface Props {
+  level?: 'h3' | 'h4';
+}
+const { level: Title = 'h3' } = Astro.props;
+---
+
+<article class="join-tile">
+  <div class="join-tile__frame" aria-hidden="true">
+    <span class="join-tile__plus">+</span>
+  </div>
+  <div class="join-tile__body">
+    <Title class="join-tile__title">
+      <a href="/join-our-team">Your place on the team</a>
+    </Title>
+    <p class="join-tile__text">We're growing. See how to join NPG.</p>
+    <span class="join-tile__arrow" aria-hidden="true">→</span>
+  </div>
+</article>
+
+<style>
+  .join-tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border: 1px dashed color-mix(in oklab, var(--color-accent) 55%, var(--color-line));
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--color-card);
+    transition:
+      border-color var(--dur) var(--ease-out),
+      box-shadow var(--dur) var(--ease-out);
+  }
+  .join-tile:hover {
+    border-color: var(--color-accent);
+    box-shadow: var(--shadow);
+  }
+  .join-tile:has(a:focus-visible) {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+  .join-tile__frame {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 5;
+    background:
+      radial-gradient(90% 70% at 85% 10%, rgb(6 85 225 / 0.14), transparent 70%),
+      var(--color-surface);
+  }
+  .join-tile__plus {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border: 2px solid var(--color-accent);
+    border-radius: 50%;
+    color: var(--color-accent);
+    font-size: 2rem;
+    font-weight: 300;
+    line-height: 1;
+    transition: transform var(--dur) var(--ease-out);
+  }
+  .join-tile:hover .join-tile__plus {
+    transform: rotate(90deg);
+  }
+  .join-tile__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-4);
+  }
+  .join-tile__title {
+    font-size: var(--text-base);
+    line-height: 1.3;
+    color: var(--color-heading);
+  }
+  /* The heading link covers the whole tile. */
+  .join-tile__title a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .join-tile__title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .join-tile__title a:focus-visible {
+    outline: none;
+  }
+  .join-tile__text {
+    font-size: var(--text-xs);
+    line-height: 1.5;
+    color: var(--color-muted);
+  }
+  .join-tile__arrow {
+    margin-top: auto;
+    color: var(--color-accent);
+    font-weight: 700;
+    transition: transform var(--dur) var(--ease-out);
+  }
+  .join-tile:hover .join-tile__arrow {
+    transform: translateX(4px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .join-tile__plus,
+    .join-tile__arrow {
+      transition: none;
+    }
+  }
+  @media (min-width: 48rem) {
+    .join-tile__body {
+      padding: 1.25rem;
+    }
+    .join-tile__title {
+      font-size: var(--text-lg);
+    }
+  }
+</style>

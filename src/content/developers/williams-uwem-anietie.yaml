@@ -1,0 +1,11 @@
+name: Williams Uwem
+photo: ../../assets/images/team/williams-uwem-anietie.png
+# Small landscape photo with a light circular border: zoom in (anchored at the top, to keep the
+# head in frame) to crop the corners out.
+photoPosition: 50% 8%
+photoZoom: 1.6
+role: Data Analyst & Visual Administrator
+position: Director
+practice: technology
+skills: [Data Analysis, Data Visualization, Data Management, Reporting]
+order: 4

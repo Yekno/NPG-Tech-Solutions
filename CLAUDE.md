@@ -23,7 +23,7 @@ Testimonials only appear once real, approved ones exist (the section hides when 
 
 ## Content model
 Team members, projects, services, testimonials and roles are repeating content, so keep each one as structured data rather than hard-coding it into pages. That way new people, projects and roles can be added without touching layout code.
-- **Team member**: name, photo, role, skills, specialties, short bio, links (GitHub, LinkedIn, portfolio), optional department. Stored in the `developers` collection, which keeps its name for now to avoid churn.
+- **Team member**: name, photo (with optional photoPosition / photoZoom framing), role, optional position (`Founder` | `Co-Founder` | `Director`), optional practice (`technology` | `creative`), skills, links (GitHub, LinkedIn, portfolio), optional department, order. No bios (removed 2026-12-07). Photos live in `src/assets/images/team/`, named like the entry file. Stored in the `developers` collection, which keeps its name for now to avoid churn. /team groups people as Founders (Founder and Co-Founder), Directors, then "The team" (no position; hidden while empty).
 - **Project**: title, client/type, summary, tech used, contributing team members, images, live link
 - **Service**: name, practice (`technology` | `creative`), summary (one short line for compact cards), description, what's included, featured (kept, currently unused), order (within its practice)
 - **Testimonial**: quote, client name, company, related project

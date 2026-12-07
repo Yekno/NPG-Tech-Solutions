@@ -1,0 +1,44 @@
+/* Grids for team cards (TeamCard / TeamJoinTile), shared by /team and the home page.
+   Never one giant card per row: two across even on phones. */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+.team-grid > li {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Founders: two larger cards, centred. */
+.team-grid--founders {
+  max-width: 46rem;
+  margin-inline: auto;
+}
+
+/* Directors and the team: 2 → 3 (large tablet) → 4 (desktop). */
+@media (min-width: 40rem) {
+  .team-grid {
+    gap: var(--space-6);
+  }
+}
+@media (min-width: 60rem) {
+  .team-grid--standard {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+/* Desktop: at most four fixed-width columns, centred, so a short row (e.g. two directors plus the
+   join tile) doesn't leave an empty column on one side. */
+@media (min-width: 72rem) {
+  .team-grid--standard {
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 17.25rem));
+    justify-content: center;
+  }
+}
+
+/* Home page: four people, so 2 × 2 until there's room for one row of four. */
+@media (min-width: 56rem) {
+  .team-grid--home {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

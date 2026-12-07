@@ -1,0 +1,297 @@
+---
+/*
+ * Compact, uniform card for one team member, used on /team and the home page. Shows only what the
+ * person's file in src/content/developers contains. Photos sit in a fixed 4:5 frame, framed with
+ * the entry's photoPosition / photoZoom, and show in greyscale until hover or keyboard focus
+ * (pointer devices only; touch screens always see colour).
+ */
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { practiceLabels } from '../data/team';
+
+interface Props {
+  person: CollectionEntry<'developers'>;
+  /** Link the name somewhere (the home page links to the person's card on /team). */
+  nameHref?: string;
+  /** Heading level for the name. */
+  level?: 'h3' | 'h4';
+  /** Rendered width of the card, for choosing image sizes. */
+  sizes?: string;
+}
+
+const { person, nameHref, level: Name = 'h3', sizes = '(min-width: 64rem) 18rem, 45vw' } = Astro.props;
+const { name, photo, photoPosition = '50% 25%', photoZoom, role, position, practice, skills, links } = person.data;
+
+const initials = name
+  .split(/\s+/)
+  .map((p) => p[0])
+  .join('')
+  .slice(0, 2)
+  .toUpperCase();
+
+// "Backend Developer | Automation" wraps between parts, never inside one.
+const roleParts = role
+  .split('|')
+  .map((part) => part.trim())
+  .filter(Boolean);
+
+// Zoomed photos need more source pixels; never ask for more than the original has.
+const imageWidths = photo
+  ? [...new Set([400, 800, 1200].map((w) => Math.min(Math.round(w * photoZoom), photo.width)))]
+  : [];
+
+const LINKS = [
+  { key: 'github', label: 'GitHub' },
+  { key: 'linkedin', label: 'LinkedIn' },
+  { key: 'portfolio', label: 'Portfolio' },
+] as const;
+const ownLinks = LINKS.filter(({ key }) => links[key]).map(({ key, label }) => ({ key, label, href: links[key]! }));
+---
+
+<article class="team-card" id={person.id} aria-labelledby={`${person.id}-name`}>
+  <div class="team-card__frame" style={`--focus:${photoPosition};--zoom:${photoZoom}`}>
+    {
+      photo ? (
+        <Image src={photo} alt={`Portrait of ${name}`} widths={imageWidths} sizes={sizes} loading="lazy" />
+      ) : (
+        <div class="team-card__initials" role="img" aria-label={`${name}, photo coming soon`}>
+          <span aria-hidden="true">{initials}</span>
+        </div>
+      )
+    }
+  </div>
+
+  <div class="team-card__body">
+    {position && <p class="team-card__position">{position}</p>}
+    <Name id={`${person.id}-name`} class="team-card__name">
+      {nameHref ? <a href={nameHref}>{name}</a> : name}
+    </Name>
+    <p class="team-card__role">
+      {
+        roleParts.map((part, i) => (
+          <>
+            <span class="team-card__role-part">
+              {part}
+              {i < roleParts.length - 1 && (
+                <span class="team-card__sep">
+                  <span aria-hidden="true"> |</span>
+                  <span class="visually-hidden">,</span>
+                </span>
+              )}
+            </span>{' '}
+          </>
+        ))
+      }
+    </p>
+    {practice && <p class="team-card__practice">{practiceLabels[practice]}</p>}
+    {
+      skills.length > 0 && (
+        <ul role="list" class="team-card__skills" aria-label={`${name}'s skills`}>
+          {skills.map((skill) => (
+            <li>{skill}</li>
+          ))}
+        </ul>
+      )
+    }
+    {
+      ownLinks.length > 0 && (
+        <ul role="list" class="team-card__links">
+          {ownLinks.map((link) => (
+            <li>
+              <a href={link.href} target="_blank" rel="noopener noreferrer">
+                {link.key === 'github' && (
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path
+                      fill="currentColor"
+                      d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"
+                    />
+                  </svg>
+                )}
+                {link.key === 'linkedin' && (
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path
+                      fill="currentColor"
+                      d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.8 0 0 .77 0 1.73v20.54C0 23.23.8 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"
+                    />
+                  </svg>
+                )}
+                {link.key === 'portfolio' && (
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                  </svg>
+                )}
+                <span class="team-card__link-label">{link.label}</span>
+                <span class="visually-hidden">: {name} (opens in a new tab)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</article>
+
+<style>
+  .team-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--color-card);
+    box-shadow: var(--shadow-sm);
+    scroll-margin-top: calc(var(--island-space) + var(--space-4));
+  }
+
+  /* ---------- Photo frame ---------- */
+  .team-card__frame {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: var(--color-blue-50);
+  }
+  .team-card__frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--focus);
+    transform: scale(var(--zoom));
+    transform-origin: var(--focus);
+  }
+  /* Greyscale until hover or keyboard focus, on devices that can hover. */
+  @media (hover: hover) {
+    .team-card__frame img {
+      filter: grayscale(1);
+      transition: filter 450ms var(--ease-out);
+    }
+    .team-card:hover .team-card__frame img,
+    .team-card:focus-within .team-card__frame img {
+      filter: none;
+    }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: reduce) {
+    .team-card__frame img {
+      transition: none;
+    }
+  }
+
+  /* No photo: a soft initials tile in brand colours. */
+  .team-card__initials {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background:
+      radial-gradient(90% 70% at 85% 10%, rgb(6 85 225 / 0.18), transparent 70%),
+      linear-gradient(160deg, var(--color-blue-50), #dbe6fd);
+    color: var(--color-navy);
+    font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+  :global([data-theme='dark']) .team-card__frame {
+    background: var(--color-navy-800);
+  }
+  :global([data-theme='dark']) .team-card__initials {
+    background:
+      radial-gradient(90% 70% at 85% 10%, rgb(6 85 225 / 0.45), transparent 70%),
+      linear-gradient(160deg, var(--color-navy-800), var(--color-navy-900));
+    color: var(--color-blue-200);
+  }
+
+  /* ---------- Body ---------- */
+  .team-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-4);
+  }
+  .team-card__position {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+  .team-card__name {
+    font-size: var(--text-base);
+    line-height: 1.3;
+    color: var(--color-heading);
+  }
+  .team-card__name a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .team-card__name a:hover {
+    text-decoration: underline;
+  }
+  .team-card__role {
+    font-size: var(--text-xs);
+    line-height: 1.45;
+    color: var(--color-text);
+  }
+  .team-card__role-part {
+    display: inline-block;
+  }
+  .team-card__sep {
+    color: var(--color-muted);
+  }
+  .team-card__practice {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-muted);
+  }
+  .team-card__skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-top: var(--space-1, 0.25rem);
+  }
+  .team-card__skills li {
+    padding: 0.15rem 0.5rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-chip-bg);
+    color: var(--color-chip-fg);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .team-card__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-3);
+    margin-top: auto;
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-line);
+  }
+  .team-card__links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 1.75rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .team-card__links a:hover .team-card__link-label {
+    text-decoration: underline;
+  }
+  .team-card__links svg {
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+  }
+
+  /* Wider cards (two per row on larger screens) get a little more room. */
+  @media (min-width: 48rem) {
+    .team-card__body {
+      padding: var(--space-5, 1.25rem);
+    }
+    .team-card__name {
+      font-size: var(--text-lg);
+    }
+  }
+</style>

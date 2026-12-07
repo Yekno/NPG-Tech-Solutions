@@ -18,12 +18,16 @@ const developers = defineCollection({
     z.object({
       name: z.string(),
       photo: image().optional(),
+      // Framing of the photo in the 4:5 card: a CSS object-position (e.g. "50% 20%") and an
+      // optional zoom for photos where the face is small (e.g. a full-length shot).
+      photoPosition: z.string().optional(),
+      photoZoom: z.number().min(1).max(4).default(1),
       role: z.string(),
+      // Leadership position; people without one appear under "The team" on /team.
+      position: z.enum(['Founder', 'Co-Founder', 'Director']).optional(),
+      practice: z.enum(['technology', 'creative']).optional(),
       department: z.string().optional(),
       skills: z.array(z.string()).default([]),
-      specialties: z.array(z.string()).default([]),
-      // Optional: the Our Team page leaves the line out when there's no bio.
-      bio: z.string().optional(),
       links: z
         .object({
           github: z.url().optional(),

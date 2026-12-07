@@ -19,3 +19,6 @@ npm-debug.log*
 Thumbs.db
 .vscode/*
 !.vscode/extensions.json
+
+# images kept locally but not used on the site
+src/assets/images/_unused/

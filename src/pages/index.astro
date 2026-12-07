@@ -4,7 +4,8 @@ import type { ImageMetadata } from 'astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Media from '../components/Media.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import DeveloperCard from '../components/DeveloperCard.astro';
+import TeamCard from '../components/TeamCard.astro';
+import '../styles/team.css';
 import { ctaLinks, site } from '../data/site';
 import { stages } from '../data/process';
 
@@ -295,11 +296,11 @@ const whyPoints = [
         </div>
         <a href="/team" class="btn btn--ghost" data-reveal="up">Meet everyone</a>
       </div>
-      <ul role="list" class="devs" data-stagger="120" tabindex="0" aria-label="Our team">
+      <ul role="list" class="team-grid team-grid--home" data-stagger="120" aria-label="Our team">
         {
           developers.slice(0, 4).map((d) => (
-            <li data-reveal="zoom">
-              <DeveloperCard developer={d} />
+            <li data-reveal="up">
+              <TeamCard person={d} nameHref={`/team#${d.id}`} sizes="(min-width: 56rem) 17rem, 45vw" />
             </li>
           ))
         }
@@ -1071,42 +1072,8 @@ const whyPoints = [
     margin-top: var(--space-4);
   }
 
-  /* ---------- Team ---------- */
-  /* Phones: a swipeable row (like the Our Work carousel) to keep the page short.
-     Wider screens: a centred grid. */
-  .devs {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: min(72vw, 17rem);
-    gap: var(--space-4);
-    margin-inline: calc(var(--gutter) * -1);
-    padding: var(--space-2) var(--gutter) var(--space-6);
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--gutter);
-    scrollbar-width: none;
-  }
-  .devs::-webkit-scrollbar {
-    display: none;
-  }
-  .devs > li {
-    scroll-snap-align: start;
-  }
-  @media (min-width: 48rem) {
-    .devs {
-      grid-auto-flow: row;
-      grid-auto-columns: auto;
-      /* Fixed-width columns centred in the row: 2 people sit centred, and a 3rd or 4th
-         fills in naturally (wrapping to a new centred row when space runs out). */
-      grid-template-columns: repeat(auto-fit, minmax(15rem, 17rem));
-      justify-content: center;
-      gap: var(--space-6);
-      margin-inline: 0;
-      padding: 0;
-      overflow: visible;
-    }
-  }
+  /* ---------- Team ----------
+     Grid styles live in src/styles/team.css (shared with /team): 2 × 2, then one row of four. */
 
   /* ---------- Testimonials ---------- */
   .quotes {

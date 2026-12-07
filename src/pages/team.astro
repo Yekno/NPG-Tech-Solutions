@@ -1,26 +1,43 @@
 ---
 // Our Team page. Every profile comes from the `developers` collection (one YAML file per person),
 // so people are added or changed there, never here. Render only what each file contains: no
-// invented titles, bios or numbers. Home page team cards link to /team#<entry id>.
-import { getCollection } from 'astro:content';
+// invented titles or numbers. People are grouped by `position`: Founders (Founder / Co-Founder),
+// Directors, then everyone else under "The team" (hidden while empty). A "join us" tile closes
+// the last visible group. Home page team cards link to /team#<entry id>.
+import { getCollection, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Media from '../components/Media.astro';
+import TeamCard from '../components/TeamCard.astro';
+import TeamJoinTile from '../components/TeamJoinTile.astro';
+import '../styles/team.css';
 
+type Person = CollectionEntry<'developers'>;
 const people = (await getCollection('developers')).sort((a, b) => a.data.order - b.data.order);
+const isFounder = (p: Person) => p.data.position === 'Founder' || p.data.position === 'Co-Founder';
 
-const initials = (name: string) =>
-  name
-    .split(/\s+/)
-    .map((p) => p[0])
-    .join('')
-    .slice(0, 2)
-    .toUpperCase();
-
-const LINK_LABELS = { linkedin: 'LinkedIn', github: 'GitHub', portfolio: 'Portfolio' } as const;
-const profileLinks = (links: Partial<Record<keyof typeof LINK_LABELS, string>>) =>
-  (Object.keys(LINK_LABELS) as (keyof typeof LINK_LABELS)[])
-    .filter((key) => links[key])
-    .map((key) => ({ label: LINK_LABELS[key], href: links[key]! }));
+const groups = [
+  {
+    id: 'founders',
+    title: 'Founders',
+    grid: 'team-grid--founders',
+    sizes: '(min-width: 48rem) 22rem, 45vw',
+    people: people.filter(isFounder),
+  },
+  {
+    id: 'directors',
+    title: 'Directors',
+    grid: 'team-grid--standard',
+    sizes: '(min-width: 72rem) 17rem, (min-width: 60rem) 30vw, 45vw',
+    people: people.filter((p) => p.data.position === 'Director'),
+  },
+  {
+    id: 'team',
+    title: 'The team',
+    grid: 'team-grid--standard',
+    sizes: '(min-width: 72rem) 17rem, (min-width: 60rem) 30vw, 45vw',
+    people: people.filter((p) => !p.data.position),
+  },
+].filter((group) => group.people.length > 0);
+const lastGroup = groups.at(-1)?.id;
 ---
 
 <BaseLayout
@@ -43,72 +60,40 @@ const profileLinks = (links: Partial<Record<keyof typeof LINK_LABELS, string>>) 
 
   <!-- ============ LEADERSHIP ============ -->
   <section class="section leadership" aria-labelledby="leadership-title" data-island-label="Leadership">
-    <div class="container">
-      <div class="leadership__panel" data-reveal="up">
-        <h2 id="leadership-title" class="h-section">Leadership</h2>
-        <p class="leadership__copy">
-          NPG is guided by its governing leadership, which provides strategic direction, oversight and organisational
-          accountability. Day-to-day activities are coordinated through assigned operational responsibilities and
-          project teams.
-        </p>
-      </div>
+    <div class="container leadership__inner" data-reveal="up">
+      <h2 id="leadership-title" class="h-section">Leadership</h2>
+      <p class="leadership__copy">
+        NPG is guided by its governing leadership, which provides strategic direction, oversight and organisational
+        accountability. Day-to-day activities are coordinated through assigned operational responsibilities and project
+        teams.
+      </p>
     </div>
   </section>
 
-  <!-- ============ PEOPLE ============ -->
-  <section class="section section--surface" aria-labelledby="people-title" data-island-label="Our people">
-    <div class="container">
-      <h2 id="people-title" class="visually-hidden">Our people</h2>
-      <ul role="list" class="people" data-stagger="120">
-        {
-          people.map((person) => {
-            const { name, photo, role, bio, skills, links } = person.data;
-            const ownLinks = profileLinks(links);
-            return (
-              <li data-reveal="up">
-                <article class="person" id={person.id} aria-labelledby={`${person.id}-name`}>
-                  <Media
-                    src={photo}
-                    alt={photo ? `Portrait of ${name}` : `${name} — photo coming soon`}
-                    label={initials(name)}
-                    ratio="1 / 1"
-                    sizes="(min-width: 40rem) 24rem, 90vw"
-                    class="person__media"
-                  />
-                  <div class="person__body">
-                    <h3 id={`${person.id}-name`} class="person__name">
-                      {name}
-                    </h3>
-                    <p class="person__role">{role}</p>
-                    {bio && <p class="person__bio">{bio}</p>}
-                    {skills.length > 0 && (
-                      <ul role="list" class="person__skills" aria-label={`${name}'s skills`}>
-                        {skills.map((skill) => (
-                          <li>{skill}</li>
-                        ))}
-                      </ul>
-                    )}
-                    {ownLinks.length > 0 && (
-                      <ul role="list" class="person__links">
-                        {ownLinks.map((link) => (
-                          <li>
-                            <a href={link.href} target="_blank" rel="noopener noreferrer">
-                              <span class="visually-hidden">{name} on </span>
-                              {link.label}
-                              <span class="visually-hidden"> (opens in a new tab)</span>
-                              <span aria-hidden="true"> ↗</span>
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
-                </article>
-              </li>
-            );
-          })
-        }
-      </ul>
+  <!-- ============ PEOPLE, BY GROUP ============ -->
+  <section class="section section--surface people" aria-label="Our people" data-island-label="Our people">
+    <div class="container people__groups">
+      {
+        groups.map((group) => (
+          <section class="people__group" aria-labelledby={`${group.id}-title`}>
+            <h2 id={`${group.id}-title`} class="people__title" data-reveal="up">
+              {group.title}
+            </h2>
+            <ul role="list" class:list={['team-grid', group.grid]} data-stagger="100">
+              {group.people.map((person) => (
+                <li data-reveal="up">
+                  <TeamCard person={person} sizes={group.sizes} />
+                </li>
+              ))}
+              {group.id === lastGroup && (
+                <li data-reveal="up">
+                  <TeamJoinTile />
+                </li>
+              )}
+            </ul>
+          </section>
+        ))
+      }
     </div>
   </section>
 
@@ -123,28 +108,16 @@ const profileLinks = (links: Partial<Record<keyof typeof LINK_LABELS, string>>) 
 
 <style>
   /* ---------- Leadership ----------
-     Same panel as "Working principles" on How We Work: heading left, copy right from 48rem. */
+     Light treatment: heading and statement with a thin accent rule, no boxed panel. */
   .leadership {
     padding-top: 0;
   }
-  .leadership__panel {
+  .leadership__inner {
     display: grid;
-    gap: var(--space-4);
-    max-width: 64rem;
-    margin-inline: auto;
-    padding: clamp(1.5rem, 1rem + 3vw, 3rem);
-    border: 1px solid var(--color-line);
-    border-left: 4px solid var(--color-blue);
-    border-radius: var(--radius-lg);
-    background: var(--color-card);
-    box-shadow: var(--shadow-sm);
-  }
-  @media (min-width: 48rem) {
-    .leadership__panel {
-      grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
-      column-gap: var(--space-8);
-      align-items: center;
-    }
+    gap: var(--space-3);
+    max-width: 48rem;
+    padding-left: var(--space-6);
+    border-left: 3px solid var(--color-blue);
   }
   .leadership__copy {
     font-size: var(--text-lg);
@@ -152,80 +125,17 @@ const profileLinks = (links: Partial<Record<keyof typeof LINK_LABELS, string>>) 
     color: var(--color-text);
   }
 
-  /* ---------- People ----------
-     Cards wrap and centre: two people sit side by side, larger teams flow into rows of three or
-     four, and a short last row is centred rather than leaving an empty column. Cards in a row
-     share a height, with links pinned to the bottom, so short and long bios sit well together. */
-  .people {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--space-6);
+  /* ---------- Groups ---------- */
+  .people__groups {
+    display: grid;
+    gap: clamp(2.5rem, 2rem + 3vw, 4.5rem);
   }
-  .people > li {
-    display: flex;
-    flex: 1 1 17rem;
-    max-width: 24rem;
-  }
-  .person {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    background: var(--color-card);
-    box-shadow: var(--shadow-sm);
-    scroll-margin-top: calc(var(--island-space) + var(--space-4));
-  }
-  .person__body {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: var(--space-3);
-    padding: var(--space-6);
-  }
-  .person__name {
+  .people__title {
+    margin-bottom: var(--space-6);
     font-size: var(--text-xl);
+    font-weight: 800;
     color: var(--color-heading);
-  }
-  .person__role {
-    margin-top: calc(var(--space-2) * -1);
-    font-weight: 600;
-    color: var(--color-accent);
-  }
-  .person__bio {
-    color: var(--color-muted);
-    line-height: 1.7;
-  }
-  .person__skills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-  }
-  .person__skills li {
-    padding: 0.2rem 0.65rem;
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-pill);
-    font-size: var(--text-xs);
-    font-weight: 600;
-    color: var(--color-text);
-  }
-  .person__links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2) var(--space-4);
-    margin-top: auto;
-    padding-top: var(--space-3);
-    border-top: 1px solid var(--color-line);
-  }
-  .person__links a {
-    font-size: var(--text-sm);
-    font-weight: 700;
-    text-decoration: none;
-  }
-  .person__links a:hover {
-    text-decoration: underline;
+    text-align: center;
   }
 
   /* ---------- Join ---------- */

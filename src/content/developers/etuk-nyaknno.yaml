@@ -1,7 +1,10 @@
-# TODO: add specialties, links and a photo when confirmed.
 name: Etuk Nyaknno J.
-role: Front-end Developer / UI/UX Designer
-skills: [Figma, Prototyping, Next.js, React, Astro]
-specialties: []
-bio: Front-end developer and UI/UX designer at NPG Tech Solutions.
+photo: ../../assets/images/team/etuk-nyaknno.jpeg
+# Full-length photo: zoom in on the head and shoulders.
+photoPosition: 50% 32%
+photoZoom: 3.6
+role: Frontend Developer | UI/UX Designer
+position: Co-Founder
+practice: technology
+skills: [UI/UX Design, Front-end Development, Prototyping, Responsive Web Design]
 order: 1
