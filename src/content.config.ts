@@ -42,18 +42,33 @@ const developers = defineCollection({
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.yaml', base: './src/content/projects' }),
   schema: ({ image }) =>
-    z.object({
-      title: z.string(),
-      client: z.string(),
-      type: z.string(),
-      summary: z.string(),
-      tech: z.array(z.string()).default([]),
-      developers: z.array(reference('developers')).default([]),
-      images: z.array(image()).default([]),
-      liveUrl: z.url().optional(),
-      featured: z.boolean().default(false),
-      order: z.number().default(100),
-    }),
+    z
+      .object({
+        title: z.string(),
+        // Shown as the client's name, or "Confidential Client" when clientConfidential is true.
+        client: z.string().optional(),
+        clientConfidential: z.boolean().default(false),
+        practice: z.enum(['technology', 'creative']),
+        // Slugs of entries in src/content/services; a typo fails the build.
+        services: z.array(reference('services')).default([]),
+        challenge: z.string(),
+        work: z.string(),
+        tools: z.array(z.string()).default([]),
+        // State the result or current status accurately (no unevidenced claims).
+        outcome: z.string(),
+        liveUrl: z.url().optional(),
+        // Card and case study image. Required as soon as any gallery images are added.
+        cover: image().optional(),
+        images: z.array(image()).max(4).default([]),
+        // Contributors. Kept in the schema but not rendered while the Team page is hidden.
+        developers: z.array(reference('developers')).default([]),
+        featured: z.boolean().default(false),
+        order: z.number().default(100),
+      })
+      .refine((p) => p.images.length === 0 || p.cover, {
+        message: 'Add a cover image: it is required when a project has gallery images.',
+        path: ['cover'],
+      }),
 });
 
 const services = defineCollection({

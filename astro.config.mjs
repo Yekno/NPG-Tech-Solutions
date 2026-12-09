@@ -2,6 +2,17 @@
 import { defineConfig, envField } from 'astro/config';
 import vercel from '@astrojs/vercel';
 import sitemap from '@astrojs/sitemap';
+import { readdirSync } from 'node:fs';
+
+// /our-work is built even while there are no projects (it shows an empty state with noindex), but
+// it stays out of the sitemap until the first project file exists in src/content/projects/.
+const hasProjects = () => {
+  try {
+    return readdirSync(new URL('./src/content/projects/', import.meta.url)).some((f) => f.endsWith('.yaml'));
+  } catch {
+    return false;
+  }
+};
 
 // Pages are prerendered (static) by default; only routes that opt out with
 // `export const prerender = false` (the form handlers) run on Vercel Functions.
@@ -10,7 +21,11 @@ export default defineConfig({
   // (it is used for the sitemap, canonical URLs and public/robots.txt).
   site: 'https://npg-tech-solutions.vercel.app',
   adapter: vercel(),
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      filter: (page) => hasProjects() || !new URL(page).pathname.startsWith('/our-work'),
+    }),
+  ],
   // Form settings, read at runtime on the server (see .env.example). All optional:
   // without RESEND_API_KEY the forms report an error instead of sending; without both
   // Turnstile keys the forms rely on the honeypot alone.

@@ -280,7 +280,7 @@ const whyPoints = [
         <ul role="list" class="carousel" id="work-track" data-carousel tabindex="0" aria-label="Featured projects — scroll sideways">
           {featured.map((p, i) => (
             <li class="carousel__item" data-reveal="right" style={`--reveal-delay:${i * 120}`}>
-              <ProjectCard project={p} index={i} />
+              <ProjectCard project={p} sizes="(min-width: 64rem) 40vw, 85vw" />
             </li>
           ))}
         </ul>

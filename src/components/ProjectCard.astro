@@ -1,36 +1,45 @@
 ---
-import type { CollectionEntry } from 'astro:content';
+// One project card: cover (or a branded tile), title, client, practice and services. The whole
+// card links to the project's case study at /our-work/<slug>. Used on /our-work and the home page.
 import Media from './Media.astro';
+import { practiceLabels } from '../data/team';
+import { clientLabel, serviceNames, type Project } from '../lib/projects';
 
 interface Props {
-  project: CollectionEntry<'projects'>;
-  index?: number;
+  project: Project;
+  /** Heading level for the title. */
+  level?: 'h2' | 'h3';
+  sizes?: string;
 }
 
-const { project, index } = Astro.props;
-const { title, type, summary, tech, images } = project.data;
+const { project, level: Title = 'h3', sizes = '(min-width: 64rem) 24rem, (min-width: 40rem) 45vw, 90vw' } = Astro.props;
+const { title, cover, practice } = project.data;
+const client = clientLabel(project);
+const services = await serviceNames(project);
 ---
 
 <article class="project-card card-lift zoom-media">
   <Media
-    src={images[0]}
-    alt={images[0] ? `Screenshot of ${title}` : `${title} — image coming soon`}
-    label={title}
-    ratio="16 / 11"
-    sizes="(min-width: 64rem) 40vw, 85vw"
+    src={cover}
+    alt={cover ? `Cover image for ${title}` : `${title}, image coming soon`}
+    ratio="16 / 10"
+    sizes={sizes}
   />
   <div class="project-card__body">
-    <div class="project-card__meta">
-      {index !== undefined && <span class="project-card__num">{String(index + 1).padStart(2, '0')}</span>}
-      <span class="tag">{type}</span>
-    </div>
-    <h3 class="project-card__title">
+    <p class="project-card__practice">{practiceLabels[practice]}</p>
+    <Title class="project-card__title">
       <a href={`/our-work/${project.id}`}>{title}</a>
-    </h3>
-    <p>{summary}</p>
-    <ul role="list" class="project-card__tech" aria-label="Technologies used">
-      {tech.map((t) => <li>{t}</li>)}
-    </ul>
+    </Title>
+    {client && <p class="project-card__client">{client}</p>}
+    {
+      services.length > 0 && (
+        <ul role="list" class="project-card__services" aria-label="Services">
+          {services.map((s) => (
+            <li>{s}</li>
+          ))}
+        </ul>
+      )
+    }
   </div>
 </article>
 
@@ -47,23 +56,22 @@ const { title, type, summary, tech, images } = project.data;
     overflow: hidden;
   }
   .project-card__body {
-    display: grid;
-    gap: var(--space-3);
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--space-2);
     padding: var(--space-6);
   }
-  .project-card__meta {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-  }
-  .project-card__num {
-    font-family: var(--font-mono);
-    font-size: var(--text-sm);
-    color: var(--color-accent);
+  .project-card__practice {
+    font-size: var(--text-xs);
     font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent);
   }
   .project-card__title {
     font-size: var(--text-xl);
+    line-height: 1.25;
   }
   .project-card__title a {
     color: var(--color-heading);
@@ -82,20 +90,23 @@ const { title, type, summary, tech, images } = project.data;
     outline: 3px solid var(--color-focus);
     outline-offset: 3px;
   }
-  .project-card p {
+  .project-card__client {
+    font-size: var(--text-sm);
     color: var(--color-muted);
   }
-  .project-card__tech {
+  .project-card__services {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-2);
-    font-size: var(--text-xs);
-    font-weight: 600;
-    color: var(--color-heading);
+    gap: 0.35rem;
+    margin-top: auto;
+    padding-top: var(--space-3);
   }
-  .project-card__tech li {
-    padding: 0.2rem 0.6rem;
-    border: 1px solid var(--color-line);
+  .project-card__services li {
+    padding: 0.15rem 0.6rem;
     border-radius: var(--radius-pill);
+    background: var(--color-chip-bg);
+    color: var(--color-chip-fg);
+    font-size: 0.75rem;
+    font-weight: 600;
   }
 </style>

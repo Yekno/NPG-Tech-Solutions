@@ -1,0 +1,102 @@
+---
+// Our Work. Lists every project in src/content/projects (featured first, then by order). While
+// there are none, the page is built but not linked from anywhere, carries noindex, is left out of
+// the sitemap (astro.config.mjs) and shows a short empty state instead of the grid.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { ctaLinks } from '../../data/site';
+import { sortedProjects } from '../../lib/projects';
+
+const projects = await sortedProjects();
+const empty = projects.length === 0;
+---
+
+<BaseLayout
+  title="Our Work"
+  description="Selected projects by NPG Tech Solutions across web development, software, automation, design and digital content."
+  noindex={empty}
+  showCta={!empty}
+>
+  <!-- ============ PAGE INTRO ============ -->
+  <section class="page-hero" aria-labelledby="page-title" data-island-label="Our Work">
+    <div class="page-hero__bg" aria-hidden="true"><span class="page-hero__grid"></span></div>
+    <div class="container page-hero__copy">
+      <p class="eyebrow" data-reveal="up">Selected projects</p>
+      <h1 id="page-title" class="h-display" data-split>Our Work</h1>
+      <p class="lead" data-reveal="up">
+        We approach every project with a focus on understanding the need, agreeing on the right scope and delivering a
+        solution that serves its intended purpose.
+      </p>
+      {
+        empty && (
+          <div class="work-empty" data-reveal="up">
+            <p>Selected work will appear here soon.</p>
+            <a href={ctaLinks.request.href} class="btn">
+              {ctaLinks.request.label} <span class="btn__arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  {
+    !empty && (
+      <section class="section work-list" aria-labelledby="projects-title" data-island-label="Projects">
+        <div class="container">
+          <h2 id="projects-title" class="visually-hidden">
+            Projects
+          </h2>
+          <ul role="list" class="work-grid" data-stagger="100">
+            {projects.map((project) => (
+              <li data-reveal="up">
+                <ProjectCard project={project} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .work-empty {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-4);
+    margin-top: var(--space-2);
+    padding-bottom: var(--space-8);
+  }
+  .work-empty p {
+    font-weight: 600;
+    color: var(--color-heading);
+  }
+  .work-list {
+    padding-top: 0;
+  }
+  /* 1 column on phones, 2 on tablets, 3 on desktop. */
+  .work-grid {
+    display: grid;
+    gap: var(--space-6);
+  }
+  .work-grid > li {
+    display: flex;
+    flex-direction: column;
+  }
+  @media (min-width: 40rem) {
+    .work-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  /* Desktop: up to three fixed-width columns, centred, so one or two projects don't leave an
+     empty column on one side. */
+  @media (min-width: 64rem) {
+    .work-grid {
+      grid-template-columns: repeat(auto-fit, minmax(18rem, 22.5rem));
+      justify-content: center;
+      gap: var(--space-8);
+    }
+  }
+</style>
