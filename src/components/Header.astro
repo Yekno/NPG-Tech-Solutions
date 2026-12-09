@@ -9,7 +9,10 @@
 import { Image } from 'astro:assets';
 import ThemeToggle from './ThemeToggle.astro';
 import mark from '../assets/brand/icon-square.png';
-import { mainNav, ctaLinks, site } from '../data/site';
+import { ctaLinks, site } from '../data/site';
+import { visibleMainNav } from '../lib/nav';
+
+const mainNav = await visibleMainNav();
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);

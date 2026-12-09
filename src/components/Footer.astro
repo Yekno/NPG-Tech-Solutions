@@ -1,7 +1,10 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/brand/logo-horizontal.png';
-import { footerNav, legalLinks, ctaLinks, site, contact } from '../data/site';
+import { legalLinks, ctaLinks, site, contact } from '../data/site';
+import { visibleFooterNav } from '../lib/nav';
+
+const footerNav = await visibleFooterNav();
 
 export interface FooterCta {
   title: string;

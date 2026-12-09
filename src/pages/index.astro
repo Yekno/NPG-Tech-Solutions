@@ -19,6 +19,9 @@ const practices = [
 // Number cards continuously across both practices (01–04, then 05–08).
 const practiceStart = practices.map((_, i) => practices.slice(0, i).reduce((n, p) => n + p.services.length, 0));
 const projects = (await getCollection('projects')).sort(byOrder);
+// Team section switch. Off while the Team page is hidden (src/pages/_team.astro); turn back on
+// together with restoring that page and its nav links (see CLAUDE.md).
+const SHOW_TEAM_SECTION = false;
 const developers = (await getCollection('developers')).sort(byOrder);
 const testimonials = await getCollection('testimonials');
 // Prefer featured projects; fall back to the newest ones. The section is hidden while there are none.
@@ -85,9 +88,13 @@ const whyPoints = [
       </div>
 
       <div class="container hero__visual-wrap">
-        <a href="/our-work" class="hero__tag" data-reveal="left" style="--reveal-delay:900">
-          <span aria-hidden="true">✦</span> See our work <span aria-hidden="true">›</span>
-        </a>
+        {
+          projects.length > 0 && (
+            <a href="/our-work" class="hero__tag" data-reveal="left" style="--reveal-delay:900">
+              <span aria-hidden="true">✦</span> See our work <span aria-hidden="true">›</span>
+            </a>
+          )
+        }
         <div class="hero__visual" aria-hidden="true">
           <div class="hero__frame hero__frame--main" data-reveal="up" style="--reveal-delay:700">
             <Media src={homeImage('hero-1')} alt="" label="Your next solution" ratio="16 / 9" loading="eager" sizes="(min-width: 64rem) 60rem, 95vw" />
@@ -286,7 +293,9 @@ const whyPoints = [
     )
   }
 
-  <!-- ============ TEAM ============ -->
+  <!-- ============ TEAM (switched off: SHOW_TEAM_SECTION) ============
+       The Our Work section above takes this slot while it's off. -->
+  {SHOW_TEAM_SECTION && (
   <section class="section section--surface" aria-labelledby="devs-title">
     <div class="container">
       <div class="section-head section-head--split">
@@ -307,6 +316,7 @@ const whyPoints = [
       </ul>
     </div>
   </section>
+  )}
 
   <!-- ============ TESTIMONIALS ============ -->
   {

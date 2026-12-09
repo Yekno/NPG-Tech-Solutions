@@ -11,10 +11,10 @@ Voice: "we / our team / our specialists / the company". Never "community", "memb
 
 ## Site structure (pages)
 1. **Home**: who we are and what we offer, with clear paths to Services, Our Work, and Contact.
-2. **Our Team** (`/team`): profiles of our people, including developers, designers, IT support and leadership.
+2. **Our Team** (`/team`): profiles of our people, including developers, designers, IT support and leadership. **Hidden for now** (see Decisions made).
 3. **Services** (`/services`): all eight services with full descriptions, grouped by practice. Home shows compact cards (name + summary) for both practices.
 4. **How We Work** (`/how-we-work`): our approach from problem to solution.
-5. **Our Work** (`/our-work`): websites and applications the company has built.
+5. **Our Work** (`/our-work`): websites and applications the company has built. Not built yet; its links stay hidden until the first project exists.
 6. **About Us** (`/about`): mission and how the team works.
 7. **Contact** (`/contact`): a form where clients describe what they need.
 8. **Join Our Team** (`/join-our-team`): open roles (from the `roles` collection, with an empty state), an application form and a Business Opportunity Scout form.
@@ -30,6 +30,8 @@ Team members, projects, services, testimonials and roles are repeating content, 
 - **Role**: title, type (full-time, part-time, contract, internship), location/remote, summary, responsibilities, requirements, open (boolean)
 
 ## Decisions made
+- **Team page hidden (2026-12-09)**: the Team page and the home team section are hidden. `/team` now returns the branded 404 (no redirect). To restore: rename `src/pages/_team.astro` back to `team.astro`, set `SHOW_TEAM_SECTION = true` in `src/pages/index.astro`, and re-add "Our Team" to `mainNav` and "Our team" to the footer Company column in `src/data/site.ts`. The team content, photos, `TeamCard`/`TeamJoinTile` and schema are unchanged.
+- **Our Work switches on with the first project (2026-12-09)**: the home Our Work section, the hero "See our work" tag and the "Our Work" nav/footer links appear automatically once `src/content/projects/` has an entry (nav links marked `requiresProjects` in `src/data/site.ts`, filtered by `src/lib/nav.ts`). The `/our-work` page itself, and the `/our-work/<id>` pages project cards link to, are not built yet: build them before adding the first project.
 - **PRD alignment (2026-11-09)**: the site follows the approved requirements document. Careers was renamed Join Our Team (`/join-our-team`, footer label "Join us"), Portfolio became Our Work (`/our-work`), Request a Project became Contact (`/contact`). Unevidenced stats were removed and placeholder testimonials deleted.
 - **Positioning (2026-11-07)**: NPG Tech Solutions presents itself as an organisation (a digital agency / tech company), not a community of developers. "Join the Community" became Careers (`/careers`, CTA "Join our team"), "Our Developers" became Our Team (`/team`), and "About the Community" became About Us.
 - **Stack (2026-10-09)**: Astro + TypeScript, plain CSS with custom properties (no Tailwind/UI framework). No logins planned, so no Next.js.
