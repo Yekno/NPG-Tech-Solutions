@@ -23,7 +23,12 @@ export default defineConfig({
   adapter: vercel(),
   integrations: [
     sitemap({
-      filter: (page) => hasProjects() || !new URL(page).pathname.startsWith('/our-work'),
+      // Practice filter pages (/our-work/practice/<practice>) are noindex, so never listed.
+      filter: (page) => {
+        const path = new URL(page).pathname;
+        if (path.startsWith('/our-work/practice/')) return false;
+        return hasProjects() || !path.startsWith('/our-work');
+      },
     }),
   ],
   // Form settings, read at runtime on the server (see .env.example). All optional:

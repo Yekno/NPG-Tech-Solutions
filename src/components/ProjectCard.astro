@@ -1,5 +1,6 @@
 ---
-// One project card: cover (or a branded tile), title, client, practice and services. The whole
+// One project card: cover (or a branded tile), practice, title, client, the one-line summary and
+// services. The whole
 // card links to the project's case study at /our-work/<slug>. Used on /our-work and the home page.
 import Media from './Media.astro';
 import { practiceLabels } from '../data/team';
@@ -13,7 +14,7 @@ interface Props {
 }
 
 const { project, level: Title = 'h3', sizes = '(min-width: 64rem) 24rem, (min-width: 40rem) 45vw, 90vw' } = Astro.props;
-const { title, cover, practice } = project.data;
+const { title, summary, cover, practice } = project.data;
 const client = clientLabel(project);
 const services = await serviceNames(project);
 ---
@@ -31,6 +32,7 @@ const services = await serviceNames(project);
       <a href={`/our-work/${project.id}`}>{title}</a>
     </Title>
     {client && <p class="project-card__client">{client}</p>}
+    <p class="project-card__summary">{summary}</p>
     {
       services.length > 0 && (
         <ul role="list" class="project-card__services" aria-label="Services">
@@ -93,6 +95,14 @@ const services = await serviceNames(project);
   .project-card__client {
     font-size: var(--text-sm);
     color: var(--color-muted);
+  }
+  /* The most prominent text after the title. */
+  .project-card__summary {
+    margin-top: var(--space-1);
+    font-size: var(--text-lg);
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--color-heading);
   }
   .project-card__services {
     display: flex;

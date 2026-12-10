@@ -1,0 +1,15 @@
+---
+// Practice filter pages for /our-work, e.g. /our-work/practice/creative. Static, so the filters
+// work without JavaScript. Built only once there are FILTER_MIN_PROJECTS projects, and only for
+// practices that have at least one project. Noindex and left out of the sitemap.
+import OurWorkPage from '../../../components/OurWorkPage.astro';
+import { filterPractices, sortedProjects, type Practice } from '../../../lib/projects';
+
+export async function getStaticPaths() {
+  return filterPractices(await sortedProjects()).map((practice) => ({ params: { practice } }));
+}
+
+const { practice } = Astro.params as { practice: Practice };
+---
+
+<OurWorkPage practice={practice} />

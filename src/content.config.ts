@@ -45,6 +45,13 @@ const projects = defineCollection({
     z
       .object({
         title: z.string(),
+        // One short line for the project card stating the result, e.g. "A booking site that cut
+        // phone enquiries in half." Under 20 words; the full story stays on the case study page.
+        summary: z
+          .string()
+          .refine((s) => s.trim().split(/\s+/).filter(Boolean).length < 20, {
+            message: 'Keep the summary under 20 words: one short line stating the result.',
+          }),
         // Shown as the client's name, or "Confidential Client" when clientConfidential is true.
         client: z.string().optional(),
         clientConfidential: z.boolean().default(false),
@@ -56,6 +63,15 @@ const projects = defineCollection({
         tools: z.array(z.string()).default([]),
         // State the result or current status accurately (no unevidenced claims).
         outcome: z.string(),
+        // The client's real, approved words only: never invented or paraphrased. Shown as a pull
+        // quote after "The outcome" on the case study page.
+        testimonial: z
+          .object({
+            quote: z.string(),
+            name: z.string(),
+            role: z.string(),
+          })
+          .optional(),
         liveUrl: z.url().optional(),
         // Card and case study image. Required as soon as any gallery images are added.
         cover: image().optional(),

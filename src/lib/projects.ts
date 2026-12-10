@@ -2,6 +2,19 @@
 import { getCollection, getEntries, type CollectionEntry } from 'astro:content';
 
 export type Project = CollectionEntry<'projects'>;
+export type Practice = Project['data']['practice'];
+
+/** Practice filters appear on /our-work (and their pages are built) from this many projects. */
+export const FILTER_MIN_PROJECTS = 6;
+
+/** Practices to offer as filters: none below the threshold, and only practices that have projects. */
+export function filterPractices(projects: Project[]): Practice[] {
+  if (projects.length < FILTER_MIN_PROJECTS) return [];
+  return (['technology', 'creative'] as const).filter((p) => projects.some((x) => x.data.practice === p));
+}
+
+/** URL of a practice filter page (static, so it works without JavaScript). */
+export const practiceFilterHref = (p: Practice) => `/our-work/practice/${p}`;
 
 /** Featured projects first, then by `order`, then by title. */
 export async function sortedProjects(): Promise<Project[]> {
