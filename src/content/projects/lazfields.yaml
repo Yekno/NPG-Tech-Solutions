@@ -1,0 +1,16 @@
+title: Lazfields Limited website
+summary: One website presenting an engineering consultancy's services, sectors, certifications and policies to prospective clients.
+client: Lazfields Limited
+practice: technology
+services: [web-development, ui-ux-design]
+challenge: Lazfields is a UK engineering and project delivery consultancy offering six services across nine industries, from energy and nuclear to aerospace and defence. It needed a website that presents that breadth clearly and shows the credentials and policies clients in these sectors check before getting in touch.
+work: "We designed and built the company website: a home page with a hero carousel, sector list, services grid, credentials and policies, plus About, Team, Services, Policies and Contact pages. We set up search and social sharing metadata, built a fully responsive layout and deployed the site."
+tools: [Next.js, TypeScript, Tailwind CSS, Figma]
+outcome: Live at lazfields.co.uk, giving Lazfields one place to present its services, sectors, certifications and policies to prospective clients.
+liveUrl: https://www.lazfields.co.uk
+cover: ../../assets/images/projects/lazfields/cover.jpg
+images:
+  - ../../assets/images/projects/lazfields/2.jpg
+  - ../../assets/images/projects/lazfields/3.jpg
+featured: true
+order: 2

@@ -1,0 +1,16 @@
+title: Reenov8 website
+summary: A property services website where owners send detailed quote requests, with address and job photos.
+client: Reenov8
+practice: technology
+services: [web-development, ui-ux-design]
+challenge: Reenov8 maintains residential, commercial and industrial properties across Windsor–Essex, Ontario. It needed one place where property owners could see every service it offers and request a quote with enough detail, such as the property address and photos of the job, to price the work accurately.
+work: We designed and built the website. Each of the eight services has a card and a direct link that opens the request form with that service already selected. The request form collects the property address and up to 10 photos of the job. A three-step "How it works" section sets expectations for the quote, an Our Work gallery shows before-and-after photos and videos from real jobs, and the site includes a privacy policy.
+tools: [Next.js, React, TypeScript, Tailwind CSS, Zod]
+outcome: Live at reenov8.com. Property owners can browse services, see before-and-after results and send a detailed request, with photos, straight from the site.
+liveUrl: https://www.reenov8.com
+cover: ../../assets/images/projects/reenov8/cover.jpg
+images:
+  - ../../assets/images/projects/reenov8/2.jpg
+  - ../../assets/images/projects/reenov8/3.jpg
+featured: true
+order: 1
