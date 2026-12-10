@@ -331,16 +331,40 @@ ol[role='list'] {
   color: var(--color-muted);
   max-width: 40rem;
 }
+/* Gradient text. The gradient lives in --text-gradient so overrides (e.g. the home hero's
+   light/dark versions) change the custom property, and split words can read it too. */
 .text-gradient {
-  background: linear-gradient(90deg, var(--color-blue-400), #7fb0ff 60%, var(--color-blue-400));
+  --text-gradient: linear-gradient(90deg, var(--color-blue-400), #7fb0ff 60%, var(--color-blue-400));
+}
+.text-gradient,
+.text-gradient__word {
+  background-image: var(--text-gradient);
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
+/* Words split by motion.ts ([data-split]) become inline-block, transformed spans, and WebKit
+   (Safari/iOS) doesn't paint a parent's clipped background into them, so the text vanished.
+   Once split, each word paints the gradient itself and the parent paints nothing. Without JS
+   there is no split and the rule above applies as before. */
+.text-gradient--split {
+  background: none;
+}
+/* An inline-block word's box is only as tall as the line height, and the clipped gradient
+   paints only inside it, so descenders (g, p, y) would lose their colour. Extend the painted
+   area without moving the layout. */
+.text-gradient__word {
+  padding-block: 0.15em;
+  margin-block: -0.15em;
+}
 @media (prefers-reduced-motion: no-preference) {
-  .text-gradient {
+  .text-gradient,
+  .text-gradient__word {
     animation: gradient-pan 6s linear infinite;
+  }
+  .text-gradient--split {
+    animation: none;
   }
 }
 

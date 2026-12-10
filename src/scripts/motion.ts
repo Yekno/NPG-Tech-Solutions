@@ -26,6 +26,10 @@ function splitWords(el: HTMLElement) {
   const walk = (node: Node) => {
     for (const child of Array.from(node.childNodes)) {
       if (child.nodeType === Node.TEXT_NODE) {
+        // Words inside gradient text paint the gradient themselves (see .text-gradient in
+        // global.css): WebKit won't paint the parent's clipped background into the word spans.
+        const gradient = child.parentElement?.closest<HTMLElement>('.text-gradient');
+        gradient?.classList.add('text-gradient--split');
         const parts = (child.textContent ?? '').split(/(\s+)/);
         const frag = document.createDocumentFragment();
         for (const part of parts) {
@@ -39,6 +43,7 @@ function splitWords(el: HTMLElement) {
           word.setAttribute('aria-hidden', 'true');
           const inner = document.createElement('span');
           inner.textContent = part;
+          if (gradient) inner.className = 'text-gradient__word';
           inner.style.setProperty('--i', String(i++));
           word.append(inner);
           frag.append(word);
