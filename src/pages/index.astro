@@ -265,7 +265,7 @@ const whyPoints = [
               <p class="eyebrow" data-reveal="up">Our work</p>
               <h2 id="work-title" class="h-section" data-split>Recent projects we've shipped.</h2>
             </div>
-            <div class="carousel-controls" data-reveal="up">
+            <div class="carousel-controls" data-carousel-controls data-reveal="up">
               <button type="button" class="carousel-btn" data-carousel-prev aria-controls="work-track">
                 <span aria-hidden="true">←</span>
                 <span class="visually-hidden">Previous projects</span>
@@ -379,17 +379,22 @@ const whyPoints = [
   const track = document.querySelector<HTMLElement>('[data-carousel]');
   const prev = document.querySelector<HTMLButtonElement>('[data-carousel-prev]');
   const next = document.querySelector<HTMLButtonElement>('[data-carousel-next]');
-  if (track && prev && next) {
+  const controls = document.querySelector<HTMLElement>('[data-carousel-controls]');
+  if (track && prev && next && controls) {
     const step = () => (track.querySelector<HTMLElement>('.carousel__item')?.offsetWidth ?? 300) + 24;
     const behavior: ScrollBehavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
     prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior }));
     next.addEventListener('click', () => track.scrollBy({ left: step(), behavior }));
     const sync = () => {
+      // Hide the buttons when every card already fits (nothing to scroll); show them again when
+      // the track overflows, e.g. on a narrower window or with more projects.
+      controls.hidden = track.scrollWidth <= track.clientWidth + 4;
       prev.disabled = track.scrollLeft <= 4;
       next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
     };
     track.addEventListener('scroll', sync, { passive: true });
     window.addEventListener('resize', sync);
+    new ResizeObserver(sync).observe(track);
     sync();
   }
 </script>
@@ -1049,6 +1054,9 @@ const whyPoints = [
   .carousel-controls {
     display: flex;
     gap: var(--space-3);
+  }
+  .carousel-controls[hidden] {
+    display: none;
   }
   .carousel-btn {
     display: grid;

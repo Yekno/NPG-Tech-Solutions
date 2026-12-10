@@ -76,6 +76,11 @@ const projects = defineCollection({
         // Card and case study image. Required as soon as any gallery images are added.
         cover: image().optional(),
         images: z.array(image()).max(4).default([]),
+        // Image descriptions for screen readers: coverAlt for the cover, imageAlts in the same
+        // order as images. Without them the alt text falls back to "Cover image for <title>" /
+        // "<title>, image N of M".
+        coverAlt: z.string().optional(),
+        imageAlts: z.array(z.string()).default([]),
         // Contributors. Kept in the schema but not rendered while the Team page is hidden.
         developers: z.array(reference('developers')).default([]),
         featured: z.boolean().default(false),
@@ -84,6 +89,10 @@ const projects = defineCollection({
       .refine((p) => p.images.length === 0 || p.cover, {
         message: 'Add a cover image: it is required when a project has gallery images.',
         path: ['cover'],
+      })
+      .refine((p) => p.imageAlts.length <= p.images.length, {
+        message: 'imageAlts has more entries than images: list one description per image, in the same order.',
+        path: ['imageAlts'],
       }),
 });
 

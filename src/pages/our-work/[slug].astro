@@ -6,7 +6,7 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { practiceLabels } from '../../data/team';
-import { clientLabel, serviceNames, sortedProjects, type Project } from '../../lib/projects';
+import { clientLabel, coverAlt, serviceNames, sortedProjects, type Project } from '../../lib/projects';
 
 export async function getStaticPaths() {
   const projects = await sortedProjects();
@@ -25,10 +25,15 @@ interface Props {
 }
 
 const { project, prev, next } = Astro.props;
-const { title, summary, practice, challenge, work, tools, outcome, testimonial, liveUrl, cover, images } = project.data;
+const { title, summary, practice, challenge, work, tools, outcome, testimonial, liveUrl, cover, images, imageAlts } =
+  project.data;
 const client = clientLabel(project);
 const services = await serviceNames(project);
 const gallery = cover ? [cover, ...images] : [];
+// Alt text per gallery image (cover first), falling back to generic text where none is given.
+const galleryAlts = gallery.map((_, i) =>
+  i === 0 ? coverAlt(project) : (imageAlts[i - 1] ?? `${title}, image ${i + 1} of ${gallery.length}`),
+);
 ---
 
 <BaseLayout title={title} description={summary}>
@@ -141,7 +146,7 @@ const gallery = cover ? [cover, ...images] : [];
                 <li data-reveal="up">
                   <Image
                     src={img}
-                    alt={i === 0 ? `Cover image for ${title}` : `${title}, image ${i + 1} of ${gallery.length}`}
+                    alt={galleryAlts[i]}
                     widths={[480, 960, 1440].filter((w) => w <= img.width).concat(img.width < 480 ? [img.width] : [])}
                     sizes={gallery.length === 1 ? '(min-width: 64rem) 60rem, 92vw' : '(min-width: 48rem) 30rem, 92vw'}
                     loading="lazy"

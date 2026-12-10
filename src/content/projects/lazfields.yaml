@@ -1,5 +1,5 @@
 title: Lazfields Limited website
-summary: One website presenting an engineering consultancy's services, sectors, certifications and policies to prospective clients.
+summary: A corporate website for a UK engineering and project delivery consultancy working across nine sectors.
 client: Lazfields Limited
 practice: technology
 services: [web-development, ui-ux-design]
@@ -12,5 +12,9 @@ cover: ../../assets/images/projects/lazfields/cover.jpg
 images:
   - ../../assets/images/projects/lazfields/2.jpg
   - ../../assets/images/projects/lazfields/3.jpg
+coverAlt: "Lazfields home page on desktop, with the EPCI services headline over a construction site and the list of sectors served."
+imageAlts:
+  - "Lazfields contact page with direct contact details and a 'Send us a brief' form."
+  - "Lazfields on a phone: the Project Management Consultancy hero and the stats panel."
 featured: true
 order: 2

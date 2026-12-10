@@ -1,5 +1,5 @@
 title: Reenov8 website
-summary: A property services website where owners send detailed quote requests, with address and job photos.
+summary: A service website for an Ontario property maintenance company, with a quote form that takes job photos.
 client: Reenov8
 practice: technology
 services: [web-development, ui-ux-design]
@@ -12,5 +12,9 @@ cover: ../../assets/images/projects/reenov8/cover.jpg
 images:
   - ../../assets/images/projects/reenov8/2.jpg
   - ../../assets/images/projects/reenov8/3.jpg
+coverAlt: "Reenov8 home page on desktop, with the headline 'Maintenance and management.' and Request a Service and View Services buttons."
+imageAlts:
+  - "Reenov8 'What we cover' section with eight service cards, from Cleaning to Plumbing."
+  - "Reenov8 on a phone: the home page hero and the Recent work section with job photos."
 featured: true
 order: 1

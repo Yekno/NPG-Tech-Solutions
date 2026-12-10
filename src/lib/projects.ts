@@ -30,6 +30,9 @@ export async function sortedProjects(): Promise<Project[]> {
 export const clientLabel = (p: Project): string | undefined =>
   p.data.clientConfidential ? 'Confidential Client' : p.data.client;
 
+/** Alt text for a project's cover: its coverAlt, or the generic fallback. */
+export const coverAlt = (p: Project): string => p.data.coverAlt ?? `Cover image for ${p.data.title}`;
+
 /** Short display names of a project's services, in the order the file lists them. */
 export async function serviceNames(p: Project): Promise<string[]> {
   const entries = await getEntries(p.data.services);

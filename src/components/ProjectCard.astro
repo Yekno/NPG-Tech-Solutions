@@ -4,7 +4,7 @@
 // card links to the project's case study at /our-work/<slug>. Used on /our-work and the home page.
 import Media from './Media.astro';
 import { practiceLabels } from '../data/team';
-import { clientLabel, serviceNames, type Project } from '../lib/projects';
+import { clientLabel, coverAlt, serviceNames, type Project } from '../lib/projects';
 
 interface Props {
   project: Project;
@@ -21,8 +21,9 @@ const services = await serviceNames(project);
 
 <article class="project-card card-lift zoom-media">
   <Media
+    class="project-card__media"
     src={cover}
-    alt={cover ? `Cover image for ${title}` : `${title}, image coming soon`}
+    alt={cover ? coverAlt(project) : `${title}, image coming soon`}
     ratio="16 / 10"
     sizes={sizes}
   />
@@ -56,6 +57,10 @@ const services = await serviceNames(project);
     border: 1px solid var(--color-line);
     border-radius: var(--radius-lg);
     overflow: hidden;
+  }
+  /* Round only the cover's top corners: its bottom edge meets the card text. */
+  .project-card :global(.project-card__media) {
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   }
   .project-card__body {
     display: flex;
