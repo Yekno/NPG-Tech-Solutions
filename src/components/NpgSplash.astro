@@ -1,0 +1,88 @@
+---
+/**
+ * Animated NPG mark for the home intro frame. Three stacked layers of the same size:
+ * a soft glow, the white letters and the blue circuit "G".
+ * When the frame is revealed (.is-visible from motion.ts) the letters rise in from the
+ * bottom (the arrow lands last), the circuit sweeps on around the G, then the glow pulses.
+ * Without JS, or with reduced motion, the finished mark shows with no animation.
+ */
+import { Image } from 'astro:assets';
+import letters from '../assets/brand/npg-mark-letters.png';
+import circuit from '../assets/brand/npg-mark-circuit.png';
+import glow from '../assets/brand/npg-mark-glow.png';
+
+const img = { alt: '', widths: [400, 800, 1143], sizes: '(min-width: 64rem) 32vw, 72vw' };
+---
+
+<span class="splash" aria-hidden="true">
+  <Image src={glow} class="splash__glow" {...img} />
+  <Image src={letters} class="splash__letters" {...img} />
+  <Image src={circuit} class="splash__circuit" {...img} />
+</span>
+
+<style>
+  @property --splash-sweep {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 360deg;
+  }
+  .splash {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 1143 / 570;
+  }
+  .splash :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .splash :global(.splash__glow) {
+    opacity: 0.6;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .splash :global(.splash__letters) {
+      opacity: 0;
+      clip-path: inset(100% 0 0 0);
+      transform: translateY(6%);
+    }
+    :global(html.js) .splash :global(.splash__circuit) {
+      --splash-sweep: 0deg;
+      -webkit-mask-image: conic-gradient(from -100deg at 74.4% 55.3%, #000 var(--splash-sweep), transparent 0);
+      mask-image: conic-gradient(from -100deg at 74.4% 55.3%, #000 var(--splash-sweep), transparent 0);
+    }
+    :global(html.js) .splash :global(.splash__glow) {
+      opacity: 0;
+    }
+
+    :global(.is-visible) .splash :global(.splash__letters) {
+      animation: splash-rise 900ms cubic-bezier(0.22, 1, 0.36, 1) 900ms forwards;
+    }
+    :global(.is-visible) .splash :global(.splash__circuit) {
+      animation: splash-sweep 900ms cubic-bezier(0.65, 0, 0.35, 1) 1500ms forwards;
+    }
+    :global(.is-visible) .splash :global(.splash__glow) {
+      animation:
+        splash-glow-in 600ms ease-out 2300ms forwards,
+        splash-pulse 3.2s ease-in-out 2900ms infinite;
+    }
+  }
+
+  @keyframes splash-rise {
+    0% { opacity: 0; clip-path: inset(100% 0 0 0); transform: translateY(6%); }
+    25% { opacity: 1; }
+    100% { opacity: 1; clip-path: inset(0 0 0 0); transform: none; }
+  }
+  @keyframes splash-sweep {
+    to { --splash-sweep: 360deg; }
+  }
+  @keyframes splash-glow-in {
+    to { opacity: 0.6; }
+  }
+  @keyframes splash-pulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 0.95; }
+  }
+</style>

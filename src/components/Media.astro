@@ -34,10 +34,10 @@ const {
     src ? (
       <Image src={src} alt={alt} widths={widths} sizes={sizes} loading={loading} />
     ) : (
-      <div class="media__placeholder" role="img" aria-label={alt}>
+      <div class="media__placeholder" {...(alt ? { role: 'img', 'aria-label': alt } : { 'aria-hidden': 'true' })}>
         <span class="media__grid" aria-hidden="true" />
         <span class="media__orb" aria-hidden="true" />
-        {label && <span class="media__label" aria-hidden="true">{label}</span>}
+        {Astro.slots.has('default') ? <span class="media__content"><slot /></span> : label && <span class="media__label" aria-hidden="true">{label}</span>}
       </div>
     )
   }
@@ -100,6 +100,12 @@ const {
     .media__orb {
       animation: spin-slow 14s linear infinite;
     }
+  }
+  .media__content {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0 12%;
   }
   .media__label {
     position: relative;
