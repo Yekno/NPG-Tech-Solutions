@@ -36,7 +36,7 @@ const {
     ) : (
       <div class="media__placeholder" {...(alt ? { role: 'img', 'aria-label': alt } : { 'aria-hidden': 'true' })}>
         <span class="media__grid" aria-hidden="true" />
-        <span class="media__orb" aria-hidden="true" />
+        {!Astro.slots.has('default') && <span class="media__orb" aria-hidden="true" />}
         {Astro.slots.has('default') ? <span class="media__content"><slot /></span> : label && <span class="media__label" aria-hidden="true">{label}</span>}
       </div>
     )
