@@ -1,0 +1,16 @@
+title: Dah-Rhex's Spot flyers
+summary: Promotional flyers and a price menu for a shawarma and grill brand serving Port Harcourt and Akwa Ibom.
+client: Dah-Rhex's Spot
+practice: creative
+services: [graphic-design]
+work: "We designed a set of promotional flyers for Dah-Rhex's Spot: a \"We are ready for you\" flyer listing the menu and delivery areas, a \"Back to Campus\" flyer with chicken and beef shawarma prices, and a \"Stay home, we deliver\" flyer under the Star Shawarma name. Each one carries the delivery message and order number, so customers can order straight from it."
+cover: ../../assets/images/projects/dahrhex/cover.jpg
+images:
+  - ../../assets/images/projects/dahrhex/2.jpg
+  - ../../assets/images/projects/dahrhex/3.jpg
+coverAlt: "Three Dah-Rhex's Spot flyers side by side: 'We are ready for you', 'Back to Campus' with shawarma prices, and 'Stay home, we deliver'."
+imageAlts:
+  - "'Back to Campus' flyer for Dah-Rhex's Spot with chicken and beef shawarma prices over a photo of a shawarma wrap."
+  - "'Star Shawarma' flyer with three shawarma photos in circles and the line 'Stay home, we deliver'."
+featured: true
+order: 3

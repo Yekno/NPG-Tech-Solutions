@@ -58,11 +58,12 @@ const projects = defineCollection({
         practice: z.enum(['technology', 'creative']),
         // Slugs of entries in src/content/services; a typo fails the build.
         services: z.array(reference('services')).default([]),
-        challenge: z.string(),
+        // Optional: "The challenge" and "The outcome" sections only show when given.
+        challenge: z.string().optional(),
         work: z.string(),
         tools: z.array(z.string()).default([]),
         // State the result or current status accurately (no unevidenced claims).
-        outcome: z.string(),
+        outcome: z.string().optional(),
         // The client's real, approved words only: never invented or paraphrased. Shown as a pull
         // quote after "The outcome" on the case study page.
         testimonial: z

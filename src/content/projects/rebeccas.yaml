@@ -1,0 +1,17 @@
+title: Rebecca's Beauty World stationery
+summary: A letterhead and staff ID cards for a beauty business in Ikot Ekpene.
+client: Rebecca's Beauty World
+practice: creative
+services: [graphic-design]
+work: We designed Rebecca's Beauty World's letterhead and a two-sided staff ID card around the RB monogram. The letterhead pairs a large monogram watermark with a red frame and geometric corner details. The ID card uses a black and red layout, with the staff photo, name and role on the front and return details on the back.
+tools: [CorelDRAW]
+cover: ../../assets/images/projects/rebeccas/cover.jpg
+images:
+  - ../../assets/images/projects/rebeccas/2.jpg
+  - ../../assets/images/projects/rebeccas/3.jpg
+coverAlt: "Rebecca's Beauty World letterhead beside the front and back of its staff ID card."
+imageAlts:
+  - "Rebecca's Beauty World letterhead with the RB monogram watermark and a red frame."
+  - "Front and back of the Rebecca's Beauty World staff ID card. The staff member's name and details are blurred."
+featured: false
+order: 5

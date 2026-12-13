@@ -1,0 +1,17 @@
+title: E.P.E. Distribution Company stationery
+summary: A letterhead and staff ID cards for a general goods distribution company in Ikot Ekpene.
+client: E.P.E. Distribution Company
+practice: creative
+services: [graphic-design]
+work: We designed E.P.E.'s company letterhead and a two-sided staff ID card. The letterhead carries the logo, contact details and a line on the goods the company distributes, over a large watermark of the logo mark. The ID card puts the staff photo, name, position and expiry date on the front, with return details and a barcode on the back. Both use the same navy and grey shapes, so the stationery reads as one brand.
+tools: [CorelDRAW]
+cover: ../../assets/images/projects/epe/cover.jpg
+images:
+  - ../../assets/images/projects/epe/2.jpg
+  - ../../assets/images/projects/epe/3.jpg
+coverAlt: "E.P.E. Distribution Company letterhead beside the front and back of its staff ID card."
+imageAlts:
+  - "E.P.E. letterhead with a navy and grey header and footer and a large logo watermark."
+  - "Front and back of the E.P.E. staff ID card. The staff member's photo and details are blurred."
+featured: false
+order: 4

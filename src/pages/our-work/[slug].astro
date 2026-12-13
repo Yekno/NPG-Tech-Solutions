@@ -109,20 +109,28 @@ const galleryAlts = gallery.map((_, i) =>
         </dl>
       </aside>
 
-      <section class="case__block" aria-labelledby="challenge-title" data-reveal="up">
-        <h2 id="challenge-title" class="case__heading">The challenge</h2>
-        <p>{challenge}</p>
-      </section>
+      {
+        challenge && (
+          <section class="case__block" aria-labelledby="challenge-title" data-reveal="up">
+            <h2 id="challenge-title" class="case__heading">The challenge</h2>
+            <p>{challenge}</p>
+          </section>
+        )
+      }
 
       <section class="case__block" aria-labelledby="work-title" data-reveal="up">
         <h2 id="work-title" class="case__heading">What we did</h2>
         <p>{work}</p>
       </section>
 
-      <section class="case__block" aria-labelledby="outcome-title" data-reveal="up">
-        <h2 id="outcome-title" class="case__heading">The outcome</h2>
-        <p>{outcome}</p>
-      </section>
+      {
+        outcome && (
+          <section class="case__block" aria-labelledby="outcome-title" data-reveal="up">
+            <h2 id="outcome-title" class="case__heading">The outcome</h2>
+            <p>{outcome}</p>
+          </section>
+        )
+      }
 
       {
         testimonial && (
