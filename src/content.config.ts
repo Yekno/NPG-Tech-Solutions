@@ -81,6 +81,19 @@ const projects = defineCollection({
         // order as images. Without them the alt text falls back to "Cover image for <title>" /
         // "<title>, image N of M".
         coverAlt: z.string().optional(),
+        // Videos (video projects). Files go in public/videos/ and load only when the visitor presses
+        // play; each needs a poster image (a still from the video, same shape as the video).
+        videos: z
+          .array(
+            z.object({
+              src: z.string().regex(/^\/videos\/[\w-]+\.mp4$/, 'Use a path like /videos/name.mp4 (file in public/videos/).'),
+              poster: image(),
+              title: z.string(),
+              description: z.string(),
+            }),
+          )
+          .max(4)
+          .default([]),
         imageAlts: z.array(z.string()).default([]),
         // Contributors. Kept in the schema but not rendered while the Team page is hidden.
         developers: z.array(reference('developers')).default([]),

@@ -1,0 +1,20 @@
+title: Short-form caption edits
+summary: Animated captions and edits for two short vertical videos, a coaching clip and a house tour.
+client: Editing samples
+practice: creative
+services:
+  - video-editing
+work: "Two short-form edits on existing footage, made to show our captioning style. For a coaching clip, we added word-by-word animated captions that pick out key words in larger type, such as \"NOW\", \"CURIOUS\" and \"PRACTICE\". For a property tour, we edited the walkthrough with aerial and interior shots and captioned the key facts. The original footage belongs to its creators."
+cover: ../../assets/images/projects/caption-edits/cover.jpg
+coverAlt: "Two vertical video stills side by side: a man speaking with the caption 'It means that you're CURIOUS', and a man outside a house with the caption 'listed for just under 2.4 million dollars'."
+videos:
+  - src: /videos/caption-edit-coaching.mp4
+    poster: ../../assets/images/projects/caption-edits/poster-coaching.jpg
+    title: Coaching clip
+    description: 9 seconds, with sound.
+  - src: /videos/caption-edit-house-tour.mp4
+    poster: ../../assets/images/projects/caption-edits/poster-house-tour.jpg
+    title: Property tour
+    description: 43 seconds, with sound.
+featured: false
+order: 7

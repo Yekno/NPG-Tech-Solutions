@@ -1,0 +1,16 @@
+title: NACOS Week 27 promo video
+summary: A motion-graphics promo video for NACOS Week 27, ending with a call to register.
+client: NACOS Week 27
+practice: creative
+services:
+  - video-editing
+work: "We created an 80-second promo video for NACOS Week 27. Glowing green-on-black typography carries the message through the week's highlights, from events across five sectors and a football tournament to a dinner and award night, with event photos cut in along the way. It closes on the NACOS Week 27 title, a call to register and the February 2027 date."
+cover: ../../assets/images/projects/nacos/cover.jpg
+coverAlt: "NACOS Week 27 title in glowing green letters on a dark grid background."
+videos:
+  - src: /videos/nacos-week-27.mp4
+    poster: ../../assets/images/projects/nacos/cover.jpg
+    title: NACOS Week 27 promo
+    description: 80 seconds, with sound.
+featured: true
+order: 6

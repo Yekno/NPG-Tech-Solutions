@@ -5,6 +5,7 @@
 // comes from the footer.
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectVideo from '../../components/ProjectVideo.astro';
 import { practiceLabels } from '../../data/team';
 import { clientLabel, coverAlt, serviceNames, sortedProjects, type Project } from '../../lib/projects';
 
@@ -25,15 +26,20 @@ interface Props {
 }
 
 const { project, prev, next } = Astro.props;
-const { title, summary, practice, challenge, work, tools, outcome, testimonial, liveUrl, cover, images, imageAlts } =
+const { title, summary, practice, challenge, work, tools, outcome, testimonial, liveUrl, cover, images, imageAlts, videos } =
   project.data;
 const client = clientLabel(project);
 const services = await serviceNames(project);
-const gallery = cover ? [cover, ...images] : [];
-// Alt text per gallery image (cover first), falling back to generic text where none is given.
-const galleryAlts = gallery.map((_, i) =>
-  i === 0 ? coverAlt(project) : (imageAlts[i - 1] ?? `${title}, image ${i + 1} of ${gallery.length}`),
-);
+// Video projects show their videos instead of the cover (the cover is a still from a video);
+// any extra images still appear in the gallery below.
+const showCover = Boolean(cover) && videos.length === 0;
+const gallery = showCover && cover ? [cover, ...images] : images;
+// Alt text per gallery image (cover first when shown), falling back to generic text where none is given.
+const galleryAlts = gallery.map((_, i) => {
+  if (showCover && i === 0) return coverAlt(project);
+  const n = showCover ? i - 1 : i;
+  return imageAlts[n] ?? `${title}, image ${i + 1} of ${gallery.length}`;
+});
 ---
 
 <BaseLayout title={title} description={summary}>
@@ -122,6 +128,19 @@ const galleryAlts = gallery.map((_, i) =>
         <h2 id="work-title" class="case__heading">What we did</h2>
         <p>{work}</p>
       </section>
+
+      {
+        videos.length > 0 && (
+          <section class="case__block case__videos" aria-labelledby="videos-title" data-reveal="up">
+            <h2 id="videos-title" class="case__heading">{videos.length === 1 ? 'The video' : 'The videos'}</h2>
+            <div class="videos">
+              {videos.map((v) => (
+                <ProjectVideo src={v.src} poster={v.poster} title={v.title} description={v.description} />
+              ))}
+            </div>
+          </section>
+        )
+      }
 
       {
         outcome && (
@@ -366,6 +385,21 @@ const galleryAlts = gallery.map((_, i) =>
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .gallery li:first-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .videos {
+    display: grid;
+    gap: var(--space-6) var(--space-4);
+    margin-top: var(--space-3);
+  }
+  @media (min-width: 48rem) {
+    .videos {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+    }
+    .videos :global(.video--landscape) {
       grid-column: 1 / -1;
     }
   }
