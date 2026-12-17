@@ -1,10 +1,11 @@
 ---
 // One project card: cover (or a branded tile), practice, title, client, the one-line summary and
-// services. The whole
-// card links to the project's case study at /our-work/<slug>. Used on /our-work and the home page.
+// services. The whole card links to the project (projectHref): a technology case study at
+// /our-work/<slug>, or a creative piece, which opens full screen in the gallery at /our-work#<slug>.
+// Used on /our-work (technology) and in the home page "Recent projects" carousel (all featured).
 import Media from './Media.astro';
 import { practiceLabels } from '../data/team';
-import { clientLabel, coverAlt, serviceNames, type Project } from '../lib/projects';
+import { clientLabel, coverAlt, projectHref, serviceNames, type Project } from '../lib/projects';
 
 interface Props {
   project: Project;
@@ -30,7 +31,7 @@ const services = await serviceNames(project);
   <div class="project-card__body">
     <p class="project-card__practice">{practiceLabels[practice]}</p>
     <Title class="project-card__title">
-      <a href={`/our-work/${project.id}`}>{title}</a>
+      <a href={projectHref(project)}>{title}</a>
     </Title>
     {client && <p class="project-card__client">{client}</p>}
     <p class="project-card__summary">{summary}</p>

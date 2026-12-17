@@ -1,39 +1,35 @@
 ---
-// The Our Work listing, rendered by /our-work (all projects) and by the practice filter pages at
-// /our-work/practice/<practice>. Projects are featured first, then by order. While there are none,
-// /our-work is built but not linked from anywhere, carries noindex, is left out of the sitemap
-// (astro.config.mjs) and shows a short empty state instead of the grid.
-// Filters appear from FILTER_MIN_PROJECTS projects. They are plain links to static pages, so they
-// work without JavaScript; the filter pages are noindex (subsets of /our-work).
+// The Our Work page (/our-work). Two sections:
+// - Technology & Development: case study cards; each opens a full case study at /our-work/<slug>.
+// - Design & Creative: a visual gallery (CreativeGallery); each piece opens full screen on this
+//   page, and /our-work#<slug> links straight to it.
+// Projects are featured first, then by order. While there are none, the page is built but not
+// linked from anywhere, carries noindex, is left out of the sitemap (astro.config.mjs) and shows a
+// short empty state instead.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from './ProjectCard.astro';
+import CreativeGallery from './CreativeGallery.astro';
 import { ctaLinks } from '../data/site';
 import { practiceLabels } from '../data/team';
-import { filterPractices, practiceFilterHref, sortedProjects, type Practice } from '../lib/projects';
+import { hasCaseStudy, sortedProjects } from '../lib/projects';
 
-interface Props {
-  /** Show only this practice's projects (a filter page). */
-  practice?: Practice;
-}
-
-const { practice } = Astro.props;
 const all = await sortedProjects();
-const projects = practice ? all.filter((p) => p.data.practice === practice) : all;
+const caseStudies = all.filter(hasCaseStudy);
+const creative = all.filter((p) => !hasCaseStudy(p));
 const empty = all.length === 0;
-const filters = filterPractices(all);
 ---
 
 <BaseLayout
-  title={practice ? `Our Work: ${practiceLabels[practice]}` : 'Our Work'}
-  description="Case studies from NPG Tech Solutions, across our technology and creative work."
-  noindex={empty || Boolean(practice)}
+  title="Our Work"
+  description="Case studies and creative work from NPG Tech Solutions, across technology, design and video."
+  noindex={empty}
   showCta={!empty}
 >
   <!-- ============ PAGE INTRO ============ -->
   <section class="page-hero" aria-labelledby="page-title" data-island-label="Our Work">
     <div class="page-hero__bg" aria-hidden="true"><span class="page-hero__grid"></span></div>
     <div class="container page-hero__copy">
-      <p class="eyebrow" data-reveal="up">Case studies</p>
+      <p class="eyebrow" data-reveal="up">Technology and creative work</p>
       <h1 id="page-title" class="h-display" data-split>Our Work</h1>
       <p class="lead" data-reveal="up">
         We approach every project with a focus on understanding the need, agreeing on the right scope and delivering a
@@ -52,39 +48,37 @@ const filters = filterPractices(all);
     </div>
   </section>
 
-  <!-- ============ PROJECTS ============ -->
+  <!-- ============ TECHNOLOGY: CASE STUDIES ============ -->
   {
-    !empty && (
-      <section id="projects" class="section work-list" aria-labelledby="projects-title" data-island-label="Projects">
+    caseStudies.length > 0 && (
+      <section id="case-studies" class="section work-list" aria-labelledby="case-studies-title" data-island-label="Case studies">
         <div class="container">
-          <h2 id="projects-title" class="visually-hidden">
-            {practice ? `${practiceLabels[practice]} projects` : 'Projects'}
-          </h2>
-          {filters.length > 0 && (
-            <nav class="work-filters" aria-label="Filter projects by practice">
-              <ul role="list">
-                <li>
-                  <a href="/our-work#projects" aria-current={practice ? undefined : 'page'}>
-                    All
-                  </a>
-                </li>
-                {filters.map((p) => (
-                  <li>
-                    <a href={`${practiceFilterHref(p)}#projects`} aria-current={practice === p ? 'page' : undefined}>
-                      {practiceLabels[p]}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          )}
+          <div class="work-head" data-reveal="up">
+            <h2 id="case-studies-title" class="work-head__title">{practiceLabels.technology}</h2>
+            <p class="work-head__lead">Websites and software, with the full story behind each project.</p>
+          </div>
           <ul role="list" class="work-grid" data-stagger="100">
-            {projects.map((project) => (
+            {caseStudies.map((project) => (
               <li data-reveal="up">
                 <ProjectCard project={project} />
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- ============ CREATIVE: GALLERY ============ -->
+  {
+    creative.length > 0 && (
+      <section id="creative" class="section work-list" aria-labelledby="creative-title" data-island-label="Design & Creative">
+        <div class="container">
+          <div class="work-head" data-reveal="up">
+            <h2 id="creative-title" class="work-head__title">{practiceLabels.creative}</h2>
+            <p class="work-head__lead">Flyers, brand stationery and video. Select a piece to view it full screen.</p>
+          </div>
+          <CreativeGallery projects={creative} />
         </div>
       </section>
     )
@@ -108,40 +102,23 @@ const filters = filterPractices(all);
     scroll-margin-top: var(--space-8);
   }
 
-  /* Practice filters: plain links styled as pills; the current one is filled. */
-  .work-filters {
-    margin-bottom: var(--space-8);
+  .work-list + .work-list {
+    padding-top: var(--space-8);
   }
-  .work-filters ul {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--space-2);
+  .work-head {
+    max-width: 40rem;
+    margin: 0 auto var(--space-8);
+    text-align: center;
   }
-  .work-filters a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    padding: 0.5rem 1.15rem;
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-pill);
-    background: var(--color-card);
+  .work-head__title {
+    margin: 0;
+    font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem);
+    line-height: 1.2;
     color: var(--color-heading);
-    font-size: var(--text-sm);
-    font-weight: 600;
-    text-decoration: none;
-    transition:
-      border-color var(--dur) var(--ease-out),
-      background-color var(--dur) var(--ease-out),
-      color var(--dur) var(--ease-out);
   }
-  .work-filters a:hover {
-    border-color: var(--color-accent);
-  }
-  .work-filters a[aria-current='page'] {
-    border-color: var(--color-blue);
-    background: var(--color-blue);
-    color: var(--color-white);
+  .work-head__lead {
+    margin: var(--space-2) 0 0;
+    color: var(--color-muted);
   }
   /* 1 column on phones, 2 on tablets, 3 on desktop. */
   .work-grid {

@@ -1,0 +1,16 @@
+title: Trendy's flyers
+summary: Promotional flyers for a clothing and footwear store in Ikot Ekpene that delivers to customers' doors.
+client: Trendy's Collections
+practice: creative
+services: [graphic-design]
+work: "We designed three square promotional flyers for Trendy's. The clothing flyer shows four shirt-and-shorts sets in framed panels over a maroon backdrop. The two footwear flyers list the shoe types the store sells beside product photos, one in brown and cream and one in charcoal with an \"Affordable price\" headline. All three carry the store's address, WhatsApp numbers and its doorstep delivery message."
+cover: ../../assets/images/projects/trendys/cover.jpg
+images:
+  - ../../assets/images/projects/trendys/2.jpg
+  - ../../assets/images/projects/trendys/3.jpg
+coverAlt: "Three Trendy's flyers: the Trendy's Collections clothing flyer in front, with the two Trendy's Footware flyers behind it."
+imageAlts:
+  - "Trendy's Collections flyer with four shirt-and-shorts sets in framed panels over a maroon backdrop."
+  - "Trendy's Footware flyer in charcoal with shoe photos, the list of shoe types sold and an 'Affordable price' headline."
+featured: false
+order: 5

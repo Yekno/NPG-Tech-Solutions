@@ -4,17 +4,15 @@ import { getCollection, getEntries, type CollectionEntry } from 'astro:content';
 export type Project = CollectionEntry<'projects'>;
 export type Practice = Project['data']['practice'];
 
-/** Practice filters appear on /our-work (and their pages are built) from this many projects. */
-export const FILTER_MIN_PROJECTS = 6;
+/**
+ * Technology projects get a full case study page. Creative work (design and video) is shown as a
+ * visual gallery on /our-work, where each piece opens full screen; its /our-work/<slug> page is
+ * only a no-JavaScript fallback (noindex, out of the sitemap).
+ */
+export const hasCaseStudy = (p: Project): boolean => p.data.practice === 'technology';
 
-/** Practices to offer as filters: none below the threshold, and only practices that have projects. */
-export function filterPractices(projects: Project[]): Practice[] {
-  if (projects.length < FILTER_MIN_PROJECTS) return [];
-  return (['technology', 'creative'] as const).filter((p) => projects.some((x) => x.data.practice === p));
-}
-
-/** URL of a practice filter page (static, so it works without JavaScript). */
-export const practiceFilterHref = (p: Practice) => `/our-work/practice/${p}`;
+/** Where a project card or gallery tile links to. */
+export const projectHref = (p: Project): string => (hasCaseStudy(p) ? `/our-work/${p.id}` : `/our-work#${p.id}`);
 
 /** Featured projects first, then by `order`, then by title. */
 export async function sortedProjects(): Promise<Project[]> {

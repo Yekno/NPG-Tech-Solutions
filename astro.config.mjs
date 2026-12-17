@@ -2,7 +2,7 @@
 import { defineConfig, envField } from 'astro/config';
 import vercel from '@astrojs/vercel';
 import sitemap from '@astrojs/sitemap';
-import { readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 
 // /our-work is built even while there are no projects (it shows an empty state with noindex), but
 // it stays out of the sitemap until the first project file exists in src/content/projects/.
@@ -11,6 +11,19 @@ const hasProjects = () => {
     return readdirSync(new URL('./src/content/projects/', import.meta.url)).some((f) => f.endsWith('.yaml'));
   } catch {
     return false;
+  }
+};
+
+// Creative projects (practice: creative) are shown in the /our-work gallery; their /our-work/<slug>
+// pages are only a no-JavaScript fallback and carry noindex, so they stay out of the sitemap.
+const creativeSlugs = () => {
+  try {
+    const dir = new URL('./src/content/projects/', import.meta.url);
+    return readdirSync(dir)
+      .filter((f) => f.endsWith('.yaml') && /^practice:\s*creative\s*$/m.test(readFileSync(new URL(f, dir), 'utf8')))
+      .map((f) => f.replace(/\.yaml$/, ''));
+  } catch {
+    return [];
   }
 };
 
@@ -23,10 +36,9 @@ export default defineConfig({
   adapter: vercel(),
   integrations: [
     sitemap({
-      // Practice filter pages (/our-work/practice/<practice>) are noindex, so never listed.
       filter: (page) => {
         const path = new URL(page).pathname;
-        if (path.startsWith('/our-work/practice/')) return false;
+        if (creativeSlugs().some((slug) => path.replace(/\/$/, '') === `/our-work/${slug}`)) return false;
         return hasProjects() || !path.startsWith('/our-work');
       },
     }),

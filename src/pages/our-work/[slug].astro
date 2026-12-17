@@ -1,22 +1,29 @@
 ---
 // One case study per project in src/content/projects, prerendered at /our-work/<slug>. No pages
-// are built while the collection is empty. Sections follow the approved project template.
+// are built while the collection is empty. Technology projects are full case studies. Creative
+// projects are shown in the /our-work gallery instead, so their pages here are only a fallback for
+// visitors without JavaScript: noindex, left out of the sitemap, and linked only from the gallery
+// tiles' plain href. Sections follow the approved project template.
 // An "At a glance" panel near the top gives the facts before the story. The shared closing CTA
 // comes from the footer.
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectVideo from '../../components/ProjectVideo.astro';
 import { practiceLabels } from '../../data/team';
-import { clientLabel, coverAlt, serviceNames, sortedProjects, type Project } from '../../lib/projects';
+import { clientLabel, coverAlt, hasCaseStudy, serviceNames, sortedProjects, type Project } from '../../lib/projects';
 
 export async function getStaticPaths() {
   const projects = await sortedProjects();
-  // Previous / next follow the /our-work grid order (no wrap-around, so two projects don't link
-  // to the same one twice).
-  return projects.map((project, i) => ({
-    params: { slug: project.id },
-    props: { project, prev: projects[i - 1], next: projects[i + 1] },
-  }));
+  // Previous / next stay within the same practice and follow the /our-work order (no wrap-around,
+  // so two projects don't link to the same one twice).
+  return projects.map((project) => {
+    const group = projects.filter((p) => hasCaseStudy(p) === hasCaseStudy(project));
+    const i = group.indexOf(project);
+    return {
+      params: { slug: project.id },
+      props: { project, prev: group[i - 1], next: group[i + 1] },
+    };
+  });
 }
 
 interface Props {
@@ -42,7 +49,7 @@ const galleryAlts = gallery.map((_, i) => {
 });
 ---
 
-<BaseLayout title={title} description={summary}>
+<BaseLayout title={title} description={summary} noindex={!hasCaseStudy(project)}>
   <!-- ============ HEADER ============ -->
   <section class="page-hero case-hero" aria-labelledby="page-title" data-island-label={title}>
     <div class="page-hero__bg" aria-hidden="true"><span class="page-hero__grid"></span></div>
